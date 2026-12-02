@@ -45,12 +45,12 @@ Managed drivers also support replacing and deleting existing secrets. You own pr
 
 ## Quick Start
 
-Encrypt a local secret with AES-256-GCM. The `directory` must already exist; `key` is a random 32-byte key loaded from a separate key manager. The caller owns the key and closes the root.
+Encrypt a local secret with AES-256-GCM. In a function that returns an error, use an existing `directory` and a random 32-byte `key` loaded from a separate key manager.
 
 ```go
 root, err := os.OpenRoot(directory)
 if err != nil {
-	panic(err)
+	return fmt.Errorf("open secret directory: %w", err)
 }
 defer root.Close()
 
@@ -58,15 +58,15 @@ store, err := filesecret.NewStore(root, key, map[string]string{
 	"DATABASE_PASSWORD": "database-password.enc",
 })
 if err != nil {
-	panic(err)
+	return fmt.Errorf("create encrypted store: %w", err)
 }
 ctx := context.Background()
 if err := store.Set(ctx, "DATABASE_PASSWORD", "public-example-password"); err != nil {
-	panic(err)
+	return fmt.Errorf("store credential: %w", err)
 }
 password, err := store.Get(ctx, "DATABASE_PASSWORD")
 if err != nil {
-	panic(err)
+	return fmt.Errorf("load credential: %w", err)
 }
 // Pass password to your database client instead of logging it.
 _ = password
@@ -74,10 +74,11 @@ fmt.Println("credential loaded")
 // Output: credential loaded
 
 if err := store.Delete(ctx, "DATABASE_PASSWORD"); err != nil {
-	panic(err)
+	return fmt.Errorf("delete credential: %w", err)
 }
 fmt.Println("credential deleted")
 // Output: credential deleted
+return nil
 ```
 
 Import `github.com/goforj/secret/driver/filesecret` for this example. The complete [runnable program](examples/encrypted/main.go) uses a disposable key and directory. For persistent data, use the [key-loading and recovery workflow](docs/drivers.md#persistent-keys-and-recovery) and keep the key outside the secret directory. File confinement requires Go 1.25.12+, Go 1.26.5+, or stable Go 1.27+.
@@ -180,7 +181,7 @@ Provider snippets use resource identifiers from your application configuration. 
 ```go
 root, err := os.OpenRoot(directory)
 if err != nil {
-	panic(err)
+	return fmt.Errorf("open secret directory: %w", err)
 }
 defer root.Close()
 
@@ -188,15 +189,15 @@ store, err := filesecret.NewStore(root, key, map[string]string{
 	"DATABASE_PASSWORD": "database-password.enc",
 })
 if err != nil {
-	panic(err)
+	return fmt.Errorf("create encrypted store: %w", err)
 }
 ctx := context.Background()
 if err := store.Set(ctx, "DATABASE_PASSWORD", "public-example-password"); err != nil {
-	panic(err)
+	return fmt.Errorf("store credential: %w", err)
 }
 password, err := store.Get(ctx, "DATABASE_PASSWORD")
 if err != nil {
-	panic(err)
+	return fmt.Errorf("load credential: %w", err)
 }
 // Pass password to your database client instead of logging it.
 _ = password
@@ -204,10 +205,11 @@ fmt.Println("credential loaded")
 // Output: credential loaded
 
 if err := store.Delete(ctx, "DATABASE_PASSWORD"); err != nil {
-	panic(err)
+	return fmt.Errorf("delete credential: %w", err)
 }
 fmt.Println("credential deleted")
 // Output: credential deleted
+return nil
 ```
 
 <a id="persistent-keys"></a>

@@ -34,7 +34,7 @@ Managed drivers also support replacing and deleting existing secrets. You own pr
 
 ## Quick Start
 
-Encrypt a local secret with AES-256-GCM. The `directory` must already exist; `key` is a random 32-byte key loaded from a separate key manager. The caller owns the key and closes the root.
+Encrypt a local secret with AES-256-GCM. In a function that returns an error, use an existing `directory` and a random 32-byte `key` loaded from a separate key manager.
 
 ```go
 {{quickstart}}
