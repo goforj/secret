@@ -36,13 +36,18 @@ var Examples = []Example{
 
 // Snippet extracts a single marked workflow and requires nearby expected output.
 func Snippet(root, path string) (string, error) {
+	return markedSnippet(root, path, "snippet")
+}
+
+// markedSnippet extracts a named excerpt and omits markers for nested excerpts.
+func markedSnippet(root, path, marker string) (string, error) {
 	data, err := os.ReadFile(filepath.Join(root, path))
 	if err != nil {
 		return "", err
 	}
 	source := string(data)
-	start := "// snippet:start"
-	end := "// snippet:end"
+	start := "// " + marker + ":start"
+	end := "// " + marker + ":end"
 	if strings.Count(source, start) != 1 || strings.Count(source, end) != 1 {
 		return "", fmt.Errorf("missing or duplicate snippet markers in %s", path)
 	}
@@ -53,10 +58,15 @@ func Snippet(root, path string) (string, error) {
 	}
 	lines := strings.Split(strings.Trim(source, "\n"), "\n")
 	indent := lines[0][:len(lines[0])-len(strings.TrimLeft(lines[0], "\t"))]
-	for i, line := range lines {
-		lines[i] = strings.TrimPrefix(line, indent)
+	excerpt := lines[:0]
+	for _, line := range lines {
+		switch strings.TrimSpace(line) {
+		case "// quickstart:start", "// quickstart:end":
+			continue
+		}
+		excerpt = append(excerpt, strings.TrimPrefix(line, indent))
 	}
-	return strings.TrimSpace(strings.Join(lines, "\n")), nil
+	return strings.TrimSpace(strings.Join(excerpt, "\n")), nil
 }
 
 // symbolExists verifies the curated index targets declarations in current source.
@@ -266,7 +276,7 @@ func Generate(root string) error {
 	if err != nil {
 		return err
 	}
-	quickstart, err := Snippet(root, "examples/encrypted/main.go")
+	quickstart, err := markedSnippet(root, "examples/encrypted/main.go", "quickstart")
 	if err != nil {
 		return err
 	}

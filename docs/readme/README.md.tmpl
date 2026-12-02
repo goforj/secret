@@ -34,21 +34,13 @@ Managed drivers also support replacing and deleting existing secrets. You own pr
 
 ## Quick Start
 
-Encrypt a local secret with AES-256-GCM. In a function that returns an error, use an existing `directory` and a random 32-byte `key` loaded from a separate key manager.
+Read a secret by name. In this example, `store` is a `secret.Reader` with a `DATABASE_PASSWORD` binding, and the surrounding function returns an error.
 
 ```go
 {{quickstart}}
 ```
 
-Import `github.com/goforj/secret/driver/filesecret` for this example. The complete [runnable program](examples/encrypted/main.go) uses a disposable key and directory. For persistent data, use the [key-loading and recovery workflow](docs/drivers.md#persistent-keys-and-recovery) and keep the key outside the secret directory. File confinement requires Go 1.25.12+, Go 1.26.5+, or stable Go 1.27+.
-
-`NewStore` encrypts and authenticates values on disk. `New` is a separate, read-only **plaintext** reader for externally managed Docker and Kubernetes mounts. See [file encryption and key management](docs/drivers.md#encrypted-local-files).
-
-For key rotation, `NewStoreWithKeys(root, currentKey, bindings, previousKeys...)` reads with current or previous keys and always writes with the current key. Call `store.Rotate(ctx)` to migrate existing files; [see the example](#rotate-files).
-
-Each `Get` reads one binding. Reuse the reader and context for additional names; the same pattern works with every managed driver. Reads are independent, so values read together are not an atomic snapshot.
-
-Application services can accept `secret.Reader`. Workflows that replace or delete values can accept `secret.Writer`, `secret.Deleter`, or `secret.Store`.
+Bind a name to an encrypted file and see how to write and delete it in the [encrypted-file example](#encrypted-files). Use the same `Get` call with any [driver](#drivers).
 
 ## Drivers
 

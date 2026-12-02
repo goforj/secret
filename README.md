@@ -45,51 +45,20 @@ Managed drivers also support replacing and deleting existing secrets. You own pr
 
 ## Quick Start
 
-Encrypt a local secret with AES-256-GCM. In a function that returns an error, use an existing `directory` and a random 32-byte `key` loaded from a separate key manager.
+Read a secret by name. In this example, `store` is a `secret.Reader` with a `DATABASE_PASSWORD` binding, and the surrounding function returns an error.
 
 ```go
-root, err := os.OpenRoot(directory)
-if err != nil {
-	return fmt.Errorf("open secret directory: %w", err)
-}
-defer root.Close()
-
-store, err := filesecret.NewStore(root, key, map[string]string{
-	"DATABASE_PASSWORD": "database-password.enc",
-})
-if err != nil {
-	return fmt.Errorf("create encrypted store: %w", err)
-}
-ctx := context.Background()
-if err := store.Set(ctx, "DATABASE_PASSWORD", "public-example-password"); err != nil {
-	return fmt.Errorf("store credential: %w", err)
-}
 password, err := store.Get(ctx, "DATABASE_PASSWORD")
 if err != nil {
 	return fmt.Errorf("load credential: %w", err)
 }
-// Pass password to your database client instead of logging it.
+// Pass the password to your database client and keep it out of logs.
 _ = password
 fmt.Println("credential loaded")
 // Output: credential loaded
-
-if err := store.Delete(ctx, "DATABASE_PASSWORD"); err != nil {
-	return fmt.Errorf("delete credential: %w", err)
-}
-fmt.Println("credential deleted")
-// Output: credential deleted
-return nil
 ```
 
-Import `github.com/goforj/secret/driver/filesecret` for this example. The complete [runnable program](examples/encrypted/main.go) uses a disposable key and directory. For persistent data, use the [key-loading and recovery workflow](docs/drivers.md#persistent-keys-and-recovery) and keep the key outside the secret directory. File confinement requires Go 1.25.12+, Go 1.26.5+, or stable Go 1.27+.
-
-`NewStore` encrypts and authenticates values on disk. `New` is a separate, read-only **plaintext** reader for externally managed Docker and Kubernetes mounts. See [file encryption and key management](docs/drivers.md#encrypted-local-files).
-
-For key rotation, `NewStoreWithKeys(root, currentKey, bindings, previousKeys...)` reads with current or previous keys and always writes with the current key. Call `store.Rotate(ctx)` to migrate existing files; [see the example](#rotate-files).
-
-Each `Get` reads one binding. Reuse the reader and context for additional names; the same pattern works with every managed driver. Reads are independent, so values read together are not an atomic snapshot.
-
-Application services can accept `secret.Reader`. Workflows that replace or delete values can accept `secret.Writer`, `secret.Deleter`, or `secret.Store`.
+Bind a name to an encrypted file and see how to write and delete it in the [encrypted-file example](#encrypted-files). Use the same `Get` call with any [driver](#drivers).
 
 ## Drivers
 
@@ -179,12 +148,14 @@ Provider snippets use resource identifiers from your application configuration. 
 [Complete source](examples/encrypted/main.go)
 
 ```go
+// Confine file access to the secret directory.
 root, err := os.OpenRoot(directory)
 if err != nil {
 	return fmt.Errorf("open secret directory: %w", err)
 }
 defer root.Close()
 
+// Bind the application name to a file, using a 32-byte encryption key.
 store, err := filesecret.NewStore(root, key, map[string]string{
 	"DATABASE_PASSWORD": "database-password.enc",
 })
@@ -192,18 +163,22 @@ if err != nil {
 	return fmt.Errorf("create encrypted store: %w", err)
 }
 ctx := context.Background()
+
+// Set encrypts the credential before writing it to disk.
 if err := store.Set(ctx, "DATABASE_PASSWORD", "public-example-password"); err != nil {
 	return fmt.Errorf("store credential: %w", err)
 }
+
 password, err := store.Get(ctx, "DATABASE_PASSWORD")
 if err != nil {
 	return fmt.Errorf("load credential: %w", err)
 }
-// Pass password to your database client instead of logging it.
+// Pass the password to your database client and keep it out of logs.
 _ = password
 fmt.Println("credential loaded")
 // Output: credential loaded
 
+// Remove the example credential once it is no longer needed.
 if err := store.Delete(ctx, "DATABASE_PASSWORD"); err != nil {
 	return fmt.Errorf("delete credential: %w", err)
 }
