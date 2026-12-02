@@ -1,10 +1,16 @@
 # Provider contracts
 
-Application code uses `secret.Reader`, `secret.Writer`, `secret.Deleter`, or `secret.Store`. Construction fixes resource locations and copies binding configuration. Every driver validates a complete binding catalog before returning. Clients must support concurrent calls; their standard SDK implementations do.
+## Bindings and ownership
 
-Managed mutations require exclusive lifecycle ownership: other actors must not delete, purge, recreate, repoint, or repurpose a bound resource concurrently. Native rotation that only publishes a new version remains allowed. Same-binding mutations serialize within one Store, including preflight and reconciliation. Cancellation while waiting makes no provider call and never returns `ErrIndeterminate`.
+Application code uses `secret.Reader`, `secret.Writer`, `secret.Deleter`, or `secret.Store`. Use application names such as `DATABASE_PASSWORD` that match `[A-Z][A-Z0-9_]*` and fit within 255 bytes. Drivers validate and copy bindings at construction. Unknown names never reach a provider.
 
-Managed drivers never provision resources. Configure policies, ownership, access grants, replication, retention, mounts, and clients explicitly outside the library. The encrypted local store may create bound files inside an existing directory. Injected SDK clients, encryption keys, and file roots remain caller-owned. SDK retry and logging settings are also caller-owned, except Google AddSecretVersion retries, which are disabled per call.
+Managed mutations require exclusive lifecycle ownership across store instances. Other actors must not delete, purge, recreate, repoint, or repurpose a bound resource concurrently. Native rotation that only publishes a new version remains allowed. Each store serializes mutations to the same binding, including preflight and reconciliation. Reads and mutations to different bindings can proceed concurrently. Cancellation while waiting makes no provider call and never returns `ErrIndeterminate`.
+
+The caller owns SDK clients, encryption keys, and file roots. Drivers borrow clients and roots and leave them open. Clients must support concurrent calls. Drivers do not log. Review the injected client's logging settings because it may log provider metadata. Keep secret values out of logs and diagnostics.
+
+## Values and retention
+
+Managed drivers publish new values to existing resources. Configure policies, ownership, access grants, replication, retention, mounts, and clients outside the library. The encrypted local store may create bound files inside an existing directory.
 
 | Driver | Read selection | Value representation and limit | Whole-resource deletion |
 | --- | --- | --- | --- |
@@ -16,6 +22,14 @@ Managed drivers never provision resources. Configure policies, ownership, access
 | Mounted file | Contents at each read | Arbitrary bytes, 0 to 1 MiB | Reader only |
 
 The portable intersection for managed writes is nonempty valid UTF-8 of at most 25,000 bytes. A successful driver operation preserves exactly the values supported by that provider. The library adds no cache, environment fallback, parsing, trimming, or automatic rotation.
+
+## Errors and retries
+
+Use `errors.Is` with `ErrInvalid`, `ErrNotFound`, `ErrPermission`, `ErrUnavailable`, and `ErrIndeterminate`. First-party drivers omit provider errors and response bodies from returned errors. `secret.Func` passes callback errors through unchanged, so the callback owns classification and sanitization.
+
+Check `ErrIndeterminate` before cancellation or deadline errors. Both can match the same error. A canceled mutation may have committed remotely, so reconcile before retrying. See the [uncertain-write example](../README.md#mutation-errors).
+
+The caller configures SDK retries. The Google driver disables automatic retries for `AddSecretVersion`.
 
 ## AWS Secrets Manager
 
