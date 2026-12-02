@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.png" width="300" alt="secret">
+  <img src="docs/assets/logo-vault.png" width="300" alt="secret">
 </p>
 
 <p align="center">Read, replace, and delete bound secrets through a small Go API.</p>
