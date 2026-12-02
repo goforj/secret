@@ -68,21 +68,16 @@ Import only the capabilities and drivers your application needs. Provider SDK de
 
 ## How it works
 
-- **Names and bindings.** Names follow `[A-Z][A-Z0-9_]*`, with a maximum of 255 bytes. Use application identifiers such as `DATABASE_PASSWORD`. Drivers copy bindings at construction, and unknown names never reach a provider.
+| Topic | What to expect |
+| --- | --- |
+| Bindings | Map application names like `DATABASE_PASSWORD` to provider resources at setup. |
+| Reads | `Get` preserves the value exactly within the provider's limits. |
+| Writes | `Set` publishes a new value. `Delete` targets the whole resource under its retention policy. |
+| Concurrency | A store serializes writes and deletes to the same binding. The application owns the resource lifecycle across stores. |
+| Errors | Classify errors with `errors.Is`. Check `ErrIndeterminate` first and reconcile before retrying. |
+| Client ownership | The caller manages SDK clients, file roots, and SDK settings. |
 
-- **Exact values.** Values are ordinary strings. Reads preserve exact bytes within the provider's capabilities, without trimming, JSON parsing, environment fallback, caching, or rotation. Keep returned values out of logs and diagnostics.
-
-- **Writes and deletion.** Managed `Set` publishes a new current value at an existing resource; encrypted-file `Set` can also create a bound file. `Delete` targets the entire resource under the provider's retention policy. Vault deletion is irreversible. File deletion removes ciphertext without promising secure erasure of disk blocks or backups.
-
-- **Concurrency.** Each first-party store serializes mutations to the same binding. Different bindings and reads can proceed concurrently. Mutable resources require [exclusive lifecycle ownership](docs/drivers.md), including across separate store instances.
-
-- **Retries.** Provider SDK retries remain caller-owned except Google version creation, where the driver disables automatic retries.
-
-- **Safe failures.** Errors support `errors.Is` with `ErrInvalid`, `ErrNotFound`, `ErrPermission`, `ErrUnavailable`, and `ErrIndeterminate`. First-party drivers do not retain provider errors or response bodies in returned errors. `secret.Func` returns callback errors unchanged; the callback owns their classification and sanitization.
-
-- **Uncertain writes.** Check `ErrIndeterminate` before cancellation or deadline errors. A canceled mutation may still have committed remotely, so reconcile before retrying. Caller cancellation remains detectable alongside `ErrIndeterminate`. See the [uncertain-write example](#mutation-errors).
-
-- **Client ownership.** Constructing code owns the SDK client or file root. Drivers borrow them and never close them. First-party drivers do not log; review injected client logging separately because it can disclose provider metadata.
+See the [provider contracts](docs/drivers.md) for limits, deletion policies, and retry behavior, or the [uncertain-write example](#mutation-errors) for error handling.
 
 ## Runnable Examples
 
