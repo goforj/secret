@@ -12,6 +12,13 @@
   <img src="docs/assets/badges/summary-tests.svg" alt="Executed library unit tests">
 </p>
 
+<!-- goforj:release-badges:start -->
+<p align="center">
+  <a href="https://github.com/goforj/secret/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Fsecret%2Frelease-badges%2Frelease.json&amp;query=%24.count&amp;label=releases&amp;color=blue" alt="Published GitHub release count"></a>
+  <a href="https://github.com/goforj/secret/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgoforj%2Fsecret%2Frelease-badges%2Frelease.json&amp;query=%24.display&amp;label=latest&amp;color=blue" alt="Latest published release or module tag"></a>
+</p>
+<!-- goforj:release-badges:end -->
+
 <p align="center">
   <a href="#features">Features</a> · <a href="#quick-start">Quick Start</a> · <a href="#drivers">Drivers</a> · <a href="#installation">Installation</a> · <a href="#how-it-works">How it works</a> · <a href="#runnable-examples">Examples</a> · <a href="#api-index">API</a>
 </p>
