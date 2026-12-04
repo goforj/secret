@@ -64,6 +64,10 @@ func markedSnippet(root, path, marker string) (string, error) {
 		case "// quickstart:start", "// quickstart:end":
 			continue
 		}
+		// The source marker supplies the runtime assertion.
+		if strings.HasPrefix(strings.TrimSpace(line), "// Output: ") {
+			line = strings.Replace(line, "// Output: ", "// ", 1)
+		}
 		excerpt = append(excerpt, strings.TrimPrefix(line, indent))
 	}
 	return strings.TrimSpace(strings.Join(excerpt, "\n")), nil
