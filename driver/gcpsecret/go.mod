@@ -24,8 +24,8 @@ require (
 
 require (
 	cloud.google.com/go/secretmanager v1.24.0
-	goforj.dev/secret v0.2.0
 	github.com/googleapis/gax-go/v2 v2.27.0
+	goforj.dev/secret v0.2.0
 	google.golang.org/grpc v1.84.0
 )
 

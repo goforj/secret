@@ -8,6 +8,7 @@ require (
 	github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets v1.5.1
 	github.com/aws/aws-sdk-go-v2/config v1.33.9
 	github.com/aws/aws-sdk-go-v2/service/secretsmanager v1.50.11
+	github.com/hashicorp/vault/api v1.23.0
 	goforj.dev/secret v0.2.0
 	goforj.dev/secret/driver/awssecret v0.2.0
 	goforj.dev/secret/driver/azuresecret v0.2.0
@@ -15,7 +16,6 @@ require (
 	goforj.dev/secret/driver/gcpsecret v0.2.0
 	goforj.dev/secret/driver/vaultsecret v0.2.0
 	goforj.dev/secret/secrettest v0.2.0
-	github.com/hashicorp/vault/api v1.23.0
 )
 
 require (

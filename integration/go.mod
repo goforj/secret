@@ -9,13 +9,13 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.47.8
 	github.com/aws/aws-sdk-go-v2/credentials v1.20.16
 	github.com/aws/aws-sdk-go-v2/service/secretsmanager v1.50.11
+	github.com/hashicorp/vault/api v1.23.0
+	github.com/testcontainers/testcontainers-go v0.45.0
 	goforj.dev/secret v0.2.0
 	goforj.dev/secret/driver/awssecret v0.2.0
 	goforj.dev/secret/driver/azuresecret v0.2.0
 	goforj.dev/secret/driver/gcpsecret v0.2.0
 	goforj.dev/secret/driver/vaultsecret v0.2.0
-	github.com/hashicorp/vault/api v1.23.0
-	github.com/testcontainers/testcontainers-go v0.45.0
 	google.golang.org/api v0.304.0
 	google.golang.org/grpc v1.84.0
 )

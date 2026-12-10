@@ -23,8 +23,8 @@ require (
 )
 
 require (
-	goforj.dev/secret v0.2.0
 	github.com/hashicorp/vault/api v1.23.0
+	goforj.dev/secret v0.2.0
 )
 
 replace goforj.dev/secret => ../..
