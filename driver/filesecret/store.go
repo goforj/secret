@@ -12,7 +12,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 )
 
 // encryptedHeader identifies the versioned AES-256-GCM envelope, never plaintext.

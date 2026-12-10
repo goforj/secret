@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 )
 
 // crashCheckpoint blocks at an observable filesystem boundary until the parent kills the process.

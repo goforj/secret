@@ -8,7 +8,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/goforj/secret/driver/filesecret"
+	"goforj.dev/secret/driver/filesecret"
 )
 
 // main reports failures after the example has released its resources.

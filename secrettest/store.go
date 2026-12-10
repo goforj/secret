@@ -3,7 +3,7 @@ package secrettest
 
 import (
 	"context"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 	"sync"
 	"testing"
 )

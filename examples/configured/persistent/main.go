@@ -10,7 +10,7 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/goforj/secret/driver/filesecret"
+	"goforj.dev/secret/driver/filesecret"
 )
 
 // main requires explicit paths and never provisions, replaces, or prints keys or secrets.

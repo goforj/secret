@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/secret/driver/vaultsecret"
+	"goforj.dev/secret/driver/vaultsecret"
 	"github.com/hashicorp/vault/api"
 )
 

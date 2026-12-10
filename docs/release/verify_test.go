@@ -71,16 +71,16 @@ func TestTagCommit(t *testing.T) {
 // TestVerifyGraph requires exact candidates and rejects every form of local replacement.
 func TestVerifyGraph(t *testing.T) {
 	root := filepath.Join(t.TempDir(), "checkout")
-	expected := map[string]string{"github.com/goforj/secret": "v0.1.0"}
-	good := `{"Path":"consumer","Dir":"/outside"} {"Path":"github.com/goforj/secret","Version":"v0.1.0","Dir":"/module-cache/secret"}`
+	expected := map[string]string{"goforj.dev/secret": "v0.1.0"}
+	good := `{"Path":"consumer","Dir":"/outside"} {"Path":"goforj.dev/secret","Version":"v0.1.0","Dir":"/module-cache/secret"}`
 	if err := verifyGraph([]byte(good), root, expected); err != nil {
 		t.Fatal(err)
 	}
 	for _, value := range []map[string]any{
-		{"Path": "github.com/goforj/secret", "Version": "v0.1.0", "Dir": root},
-		{"Path": "github.com/goforj/secret", "Version": "v0.1.0", "Dir": filepath.Join(root, "driver")},
-		{"Path": "github.com/goforj/secret", "Version": "v0.1.0", "Replace": map[string]string{"Dir": "/outside"}},
-		{"Path": "github.com/goforj/secret", "Version": "v0.0.0"},
+		{"Path": "goforj.dev/secret", "Version": "v0.1.0", "Dir": root},
+		{"Path": "goforj.dev/secret", "Version": "v0.1.0", "Dir": filepath.Join(root, "driver")},
+		{"Path": "goforj.dev/secret", "Version": "v0.1.0", "Replace": map[string]string{"Dir": "/outside"}},
+		{"Path": "goforj.dev/secret", "Version": "v0.0.0"},
 		{"Path": "unrelated", "Version": "v0.1.0"},
 	} {
 		data, err := json.Marshal(value)
@@ -104,10 +104,10 @@ func fixtureRepository(t *testing.T) (string, string) {
 	root := t.TempDir()
 	fixtureGit(t, root, "init", "-b", "main")
 	for name, data := range map[string]string{
-		"go.mod":                  "module github.com/goforj/secret\n\ngo 1.24.4\n",
+		"go.mod":                  "module goforj.dev/secret\n\ngo 1.24.4\n",
 		"secret.go":               "package secret\n",
 		"LICENSE":                 "public-license-fixture\n",
-		"driver/awssecret/go.mod": "module github.com/goforj/secret/driver/awssecret\n\ngo 1.24.4\n",
+		"driver/awssecret/go.mod": "module goforj.dev/secret/driver/awssecret\n\ngo 1.24.4\n",
 		"driver/awssecret/aws.go": "package awssecret\n",
 		"extra/value.txt":         "public-committed-fixture\n",
 		"extra/日本語.txt":           "public-unicode-fixture\n",
@@ -152,7 +152,7 @@ func TestArchiveSnapshot(t *testing.T) {
 		if err := archive(root, proxy, m, "v0.1.0", commit); err != nil {
 			t.Fatal(err)
 		}
-		name := "github.com/goforj/secret"
+		name := "goforj.dev/secret"
 		if m.Path != "" {
 			name += "/" + m.Path
 		}

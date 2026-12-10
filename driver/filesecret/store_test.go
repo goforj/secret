@@ -13,7 +13,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 )
 
 // encryptedFixture owns a private filesystem and a public, test-only encryption key.

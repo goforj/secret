@@ -4,7 +4,7 @@ package main
 import (
 	"context"
 	"fmt"
-	"github.com/goforj/secret/driver/filesecret"
+	"goforj.dev/secret/driver/filesecret"
 	"os"
 	"path/filepath"
 )

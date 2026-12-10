@@ -110,7 +110,7 @@ func verifyComposition(temporary string, environment []string, version, goVersio
 	fmt.Fprintf(&configuration, "module consumer\n\ngo %s\n\nrequire (\n", goVersion)
 	expected := make(map[string]string, len(modules))
 	for _, m := range modules {
-		name := "github.com/goforj/secret"
+		name := "goforj.dev/secret"
 		if m.Path != "" {
 			name += "/" + m.Path
 		}
@@ -146,13 +146,13 @@ package consumer
 import (
  "context"
  "testing"
- "github.com/goforj/secret"
- "github.com/goforj/secret/secrettest"
- "github.com/goforj/secret/driver/awssecret"
- "github.com/goforj/secret/driver/azuresecret"
- "github.com/goforj/secret/driver/filesecret"
- "github.com/goforj/secret/driver/gcpsecret"
- "github.com/goforj/secret/driver/vaultsecret"
+ "goforj.dev/secret"
+ "goforj.dev/secret/secrettest"
+ "goforj.dev/secret/driver/awssecret"
+ "goforj.dev/secret/driver/azuresecret"
+ "goforj.dev/secret/driver/filesecret"
+ "goforj.dev/secret/driver/gcpsecret"
+ "goforj.dev/secret/driver/vaultsecret"
 )
 var (
  _ secret.Store = (*awssecret.Store)(nil)

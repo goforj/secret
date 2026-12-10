@@ -1,4 +1,4 @@
-module github.com/goforj/secret/integration
+module goforj.dev/secret/integration
 
 go 1.26.0
 
@@ -9,11 +9,11 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.47.8
 	github.com/aws/aws-sdk-go-v2/credentials v1.20.16
 	github.com/aws/aws-sdk-go-v2/service/secretsmanager v1.50.11
-	github.com/goforj/secret v0.1.0
-	github.com/goforj/secret/driver/awssecret v0.1.0
-	github.com/goforj/secret/driver/azuresecret v0.1.0
-	github.com/goforj/secret/driver/gcpsecret v0.1.0
-	github.com/goforj/secret/driver/vaultsecret v0.1.0
+	goforj.dev/secret v0.2.0
+	goforj.dev/secret/driver/awssecret v0.2.0
+	goforj.dev/secret/driver/azuresecret v0.2.0
+	goforj.dev/secret/driver/gcpsecret v0.2.0
+	goforj.dev/secret/driver/vaultsecret v0.2.0
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/testcontainers/testcontainers-go v0.45.0
 	google.golang.org/api v0.304.0
@@ -107,14 +107,14 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-replace github.com/goforj/secret => ..
+replace goforj.dev/secret => ..
 
-replace github.com/goforj/secret/driver/awssecret => ../driver/awssecret
+replace goforj.dev/secret/driver/awssecret => ../driver/awssecret
 
-replace github.com/goforj/secret/driver/azuresecret => ../driver/azuresecret
+replace goforj.dev/secret/driver/azuresecret => ../driver/azuresecret
 
-replace github.com/goforj/secret/driver/filesecret => ../driver/filesecret
+replace goforj.dev/secret/driver/filesecret => ../driver/filesecret
 
-replace github.com/goforj/secret/driver/gcpsecret => ../driver/gcpsecret
+replace goforj.dev/secret/driver/gcpsecret => ../driver/gcpsecret
 
-replace github.com/goforj/secret/driver/vaultsecret => ../driver/vaultsecret
+replace goforj.dev/secret/driver/vaultsecret => ../driver/vaultsecret

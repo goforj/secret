@@ -3,7 +3,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/goforj/secret/docs/gen"
+	"goforj.dev/secret/docs/gen"
 	"os"
 	"path/filepath"
 )

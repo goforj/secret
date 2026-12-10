@@ -5,7 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 )
 
 // main demonstrates an adapter and classification without printing secret values.

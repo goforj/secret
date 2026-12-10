@@ -81,31 +81,31 @@ Cloud verification uses the listed emulators and real provider SDKs. Hosted AWS,
 Install the core:
 
 ```sh
-go get github.com/goforj/secret
+go get goforj.dev/secret
 ```
 
 Install only the drivers and test helpers your application needs:
 
 ```sh
-go get github.com/goforj/secret/driver/filesecret
-go get github.com/goforj/secret/driver/awssecret
-go get github.com/goforj/secret/driver/azuresecret
-go get github.com/goforj/secret/driver/gcpsecret
-go get github.com/goforj/secret/driver/vaultsecret
-go get github.com/goforj/secret/secrettest
+go get goforj.dev/secret/driver/filesecret
+go get goforj.dev/secret/driver/awssecret
+go get goforj.dev/secret/driver/azuresecret
+go get goforj.dev/secret/driver/gcpsecret
+go get goforj.dev/secret/driver/vaultsecret
+go get goforj.dev/secret/secrettest
 ```
 
 The core has no external dependencies and requires Go 1.24.4. Optional modules isolate provider SDKs and their Go requirements:
 
 | Module | Minimum Go | Purpose |
 | --- | --- | --- |
-| github.com/goforj/secret | 1.24.4 | Reader, Writer, Deleter, Store, Func, and error classifications |
-| github.com/goforj/secret/secrettest | 1.24.4 | Map-backed application test fixtures |
-| github.com/goforj/secret/driver/awssecret | 1.24.4 | AWS Secrets Manager |
-| github.com/goforj/secret/driver/azuresecret | 1.26.0 | Azure Key Vault |
-| github.com/goforj/secret/driver/filesecret | 1.25.12 | Encrypted local storage and plaintext mounted-file reads |
-| github.com/goforj/secret/driver/gcpsecret | 1.26.0 | Google Secret Manager |
-| github.com/goforj/secret/driver/vaultsecret | 1.26.0 | Vault KV v2 |
+| goforj.dev/secret | 1.24.4 | Reader, Writer, Deleter, Store, Func, and error classifications |
+| goforj.dev/secret/secrettest | 1.24.4 | Map-backed application test fixtures |
+| goforj.dev/secret/driver/awssecret | 1.24.4 | AWS Secrets Manager |
+| goforj.dev/secret/driver/azuresecret | 1.26.0 | Azure Key Vault |
+| goforj.dev/secret/driver/filesecret | 1.25.12 | Encrypted local storage and plaintext mounted-file reads |
+| goforj.dev/secret/driver/gcpsecret | 1.26.0 | Google Secret Manager |
+| goforj.dev/secret/driver/vaultsecret | 1.26.0 | Vault KV v2 |
 
 Import only the capabilities and drivers your application needs. Provider SDK dependencies stay in their driver modules. The file driver requires a patched `os.Root` implementation; Go 1.26.0 through 1.26.4 and prerelease toolchains are unsupported. See [development and releases](docs/development.md) for dependency constraints and publication checks.
 

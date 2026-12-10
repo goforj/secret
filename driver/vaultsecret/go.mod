@@ -1,4 +1,4 @@
-module github.com/goforj/secret/driver/vaultsecret
+module goforj.dev/secret/driver/vaultsecret
 
 go 1.26.0
 
@@ -23,8 +23,8 @@ require (
 )
 
 require (
-	github.com/goforj/secret v0.1.0
+	goforj.dev/secret v0.2.0
 	github.com/hashicorp/vault/api v1.23.0
 )
 
-replace github.com/goforj/secret => ../..
+replace goforj.dev/secret => ../..

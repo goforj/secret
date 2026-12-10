@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/secretmanager/apiv1"
-	"github.com/goforj/secret/driver/gcpsecret"
+	"goforj.dev/secret/driver/gcpsecret"
 )
 
 // main accepts resource identifiers separately from SDK-managed authentication.

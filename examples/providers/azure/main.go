@@ -10,7 +10,7 @@ import (
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets"
-	"github.com/goforj/secret/driver/azuresecret"
+	"goforj.dev/secret/driver/azuresecret"
 )
 
 // main accepts resource identifiers separately from SDK-managed authentication.

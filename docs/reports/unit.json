@@ -1,8 +1,8 @@
 {
-  "source": "3e7615b573a03fb9a730652acee61dd6404fc93be65debeda9487948054c9e00",
+  "source": "cff06cd675e029b93a7dee53bec843c04c77b79f71e7db92c3c6a038ab39ca39",
   "tests": 106,
-  "covered": 756,
-  "total": 756,
+  "covered": 763,
+  "total": 763,
   "cases": [
     "TestConfinementDuringSymlinkSwaps",
     "TestConstructor",

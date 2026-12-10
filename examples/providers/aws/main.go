@@ -10,7 +10,7 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/secretsmanager"
-	"github.com/goforj/secret/driver/awssecret"
+	"goforj.dev/secret/driver/awssecret"
 )
 
 // main leaves authentication and region selection to the AWS SDK.

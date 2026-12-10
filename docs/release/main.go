@@ -114,13 +114,13 @@ func run() error {
 				return err
 			}
 		}
-		environment = append(environment, "GOPROXY=file://"+filepath.ToSlash(proxy)+",https://proxy.golang.org", "GONOSUMDB=github.com/goforj/secret")
+		environment = append(environment, "GOPROXY=file://"+filepath.ToSlash(proxy)+",https://proxy.golang.org", "GONOSUMDB=goforj.dev/secret")
 	} else {
 		environment = append(environment, "GOPROXY=https://proxy.golang.org", "GOSUMDB=sum.golang.org", "GONOSUMDB=none")
 	}
 	compositionGo := "1.0"
 	for _, m := range selected {
-		name := "github.com/goforj/secret"
+		name := "goforj.dev/secret"
 		if m.Path != "" {
 			name += "/" + m.Path
 		}
@@ -166,7 +166,7 @@ func run() error {
 		if err != nil {
 			return err
 		}
-		expected := map[string]string{name: *releaseVersion, "github.com/goforj/secret": *releaseVersion}
+		expected := map[string]string{name: *releaseVersion, "goforj.dev/secret": *releaseVersion}
 		if err := verifyGraph(data, root, expected); err != nil {
 			return fmt.Errorf("%s: %w", name, err)
 		}
@@ -250,7 +250,7 @@ func command(directory string, environment []string, name string, args ...string
 
 // archive uses committed bytes and excludes nested modules, matching Go's module boundaries.
 func archive(root, proxy string, m module, version, commit string) error {
-	name := "github.com/goforj/secret"
+	name := "goforj.dev/secret"
 	if m.Path != "" {
 		name += "/" + m.Path
 	}
@@ -358,19 +358,19 @@ func archive(root, proxy string, m module, version, commit string) error {
 func consumer(m module) string {
 	if m.Package == "secret" {
 		return `package consumer
-import("context";"testing";"github.com/goforj/secret")
+import("context";"testing";"goforj.dev/secret")
 func TestConsumer(t *testing.T){reader:=secret.Func(func(context.Context,string)(string,error){return "public-fixture",nil});if value,err:=reader.Get(context.Background(),"KEY");err!=nil||value!="public-fixture"{t.Fatal("reader contract failed")}}
 `
 	}
 	if m.Package == "secrettest" {
 		return `package consumer
-import("context";"testing";"github.com/goforj/secret/secrettest")
+import("context";"testing";"goforj.dev/secret/secrettest")
 func TestConsumer(t *testing.T){store:=secrettest.New(t,map[string]string{"KEY":"public-fixture"});if err:=store.Set(context.Background(),"KEY","");err!=nil{t.Fatal(err)};if value,err:=store.Get(context.Background(),"KEY");err!=nil||value!=""{t.Fatal("store contract failed")}}
 `
 	}
 	if m.Package == "filesecret" {
 		return `package consumer
-import("bytes";"context";"errors";"os";"testing";"github.com/goforj/secret";"github.com/goforj/secret/driver/filesecret")
+import("bytes";"context";"errors";"os";"testing";"goforj.dev/secret";"goforj.dev/secret/driver/filesecret")
 var _ secret.Reader = (*filesecret.Reader)(nil)
 var _ secret.Store = (*filesecret.Store)(nil)
 // TestConsumer verifies encrypted persistence through the published API.
@@ -399,7 +399,7 @@ func TestConsumer(t *testing.T){
 	}
 	capability := "Store"
 	return fmt.Sprintf(`package consumer
-import("errors";"testing";"github.com/goforj/secret";"github.com/goforj/secret/%s")
+import("errors";"testing";"goforj.dev/secret";"goforj.dev/secret/%s")
 var _ secret.%s = (*%s.%s)(nil)
 func TestConsumer(t *testing.T){if _,err:=%s.New(%s);!errors.Is(err,secret.ErrInvalid){t.Fatal("constructor contract failed")}}
 `, m.Path, capability, m.Package, capability, m.Package, args)

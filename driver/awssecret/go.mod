@@ -1,4 +1,4 @@
-module github.com/goforj/secret/driver/awssecret
+module goforj.dev/secret/driver/awssecret
 
 go 1.24.4
 
@@ -11,7 +11,7 @@ require (
 require (
 	github.com/aws/aws-sdk-go-v2/service/secretsmanager v1.50.11
 	github.com/aws/smithy-go v1.28.8
-	github.com/goforj/secret v0.1.0
+	goforj.dev/secret v0.2.0
 )
 
-replace github.com/goforj/secret => ../..
+replace goforj.dev/secret => ../..

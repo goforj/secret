@@ -2,7 +2,7 @@ package secrettest
 
 import (
 	"context"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 )
 
 // validName keeps the independently released driver's grammar aligned with secret.

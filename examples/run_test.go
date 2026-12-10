@@ -61,7 +61,7 @@ func buildProgram(t *testing.T, path string) string {
 	if runtime.GOOS == "windows" {
 		binary += ".exe"
 	}
-	args := []string{"build", "-cover", "-coverpkg=github.com/goforj/secret/...", "-o", binary, "./" + filepath.Dir(path)}
+	args := []string{"build", "-cover", "-coverpkg=goforj.dev/secret/...", "-o", binary, "./" + filepath.Dir(path)}
 	if raceEnabled() {
 		args = append(args[:1], append([]string{"-race"}, args[1:]...)...)
 	}

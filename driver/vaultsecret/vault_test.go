@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 	"github.com/hashicorp/vault/api"
 	"net/http"
 	"net/http/httptest"
