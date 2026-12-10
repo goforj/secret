@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"github.com/goforj/secret/docs/gen"
+	"goforj.dev/secret/docs/gen"
 	"io"
 	"os"
 	"path/filepath"
@@ -88,7 +88,7 @@ func run() error {
 		}
 	} else {
 		for _, module := range []string{"", "/secrettest", "/driver/awssecret", "/driver/azuresecret", "/driver/filesecret", "/driver/gcpsecret", "/driver/vaultsecret"} {
-			if !packages["github.com/goforj/secret"+module] {
+			if !packages["goforj.dev/secret"+module] {
 				return fmt.Errorf("missing unit module %s", module)
 			}
 		}

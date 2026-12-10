@@ -6,7 +6,7 @@ package filesecret
 import (
 	"context"
 	"errors"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 	"io"
 	"os"
 	"runtime"

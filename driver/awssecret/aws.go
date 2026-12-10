@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/secretsmanager"
 	"github.com/aws/smithy-go"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 	"regexp"
 	"unicode/utf8"
 )

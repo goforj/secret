@@ -5,7 +5,7 @@ import (
 	"errors"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 	"io"
 	"net/http"
 	"strings"

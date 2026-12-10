@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/goforj/secret"
-	"github.com/goforj/secret/secrettest"
+	"goforj.dev/secret"
+	"goforj.dev/secret/secrettest"
 	"testing"
 )
 

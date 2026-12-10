@@ -2,7 +2,7 @@
 
 ## Implementation decisions
 
-This repository implements the design under the singular module name `github.com/goforj/secret`.
+This repository implements the design under the singular module name `goforj.dev/secret`.
 Provider packages use `awssecret`, `gcpsecret`, `azuresecret`, `vaultsecret`, and `filesecret`; test support is `secrettest`.
 Cloud verification uses real SDKs with disposable emulators, as authorized for the initial implementation.
 Hosted account verification remains pending. The implementation pins patched networking dependencies,
@@ -29,7 +29,7 @@ This amendment extends the mounted-file-only scope in the original design below.
 - Design status: implementation-ready with provider error and release verification requirements
 - Planning date: 2026-09-06
 - Last reviewed: 2026-11-09
-- Target repositories: `github.com/goforj/secret` and independent provider driver modules
+- Target repositories: `goforj.dev/secret` and independent provider driver modules
 - Primary scope: simple application-facing read, write, and delete operations over configured secret sources
 
 ## Summary
@@ -75,7 +75,7 @@ There is no `envsecrets` package, environment driver, secret-value wrapper, auto
 
 ## Decision
 
-Create a small `github.com/goforj/secret` module and independent provider driver modules with these rules:
+Create a small `goforj.dev/secret` module and independent provider driver modules with these rules:
 
 1. The application-facing operations are `Get`, `Set`, and `Delete` with ordinary strings.
 2. Reader, Writer, and Deleter remain separate capability interfaces; Store composes all three.
@@ -309,7 +309,7 @@ The code that constructs an SDK client or file root retains ownership. The capab
 
 ### AWS Secrets Manager
 
-The module path is `github.com/goforj/secret/driver/awssecret`. Its local SDK seams and constructors are:
+The module path is `goforj.dev/secret/driver/awssecret`. Its local SDK seams and constructors are:
 
 ```go
 type Client interface {
@@ -362,7 +362,7 @@ Contract tests cover every listed Get code, InvalidRequestException separately f
 
 ### Google Cloud Secret Manager
 
-The module path is `github.com/goforj/secret/driver/gcpsecret`. Its local SDK seam and constructor are:
+The module path is `goforj.dev/secret/driver/gcpsecret`. Its local SDK seam and constructor are:
 
 ```go
 type Client interface {
@@ -389,7 +389,7 @@ Delete first calls GetSecret on the secret resource and requires a nonempty ETag
 
 ### Azure Key Vault Secrets
 
-The module path is `github.com/goforj/secret/driver/azuresecret`. Its local SDK seam and constructor are:
+The module path is `goforj.dev/secret/driver/azuresecret`. Its local SDK seam and constructor are:
 
 ```go
 type Client interface {
@@ -438,7 +438,7 @@ A successful response means Azure accepted deletion, not that propagation has co
 
 ### HashiCorp Vault KV v2
 
-The module path is `github.com/goforj/secret/driver/vaultsecret`. Each logical secret owns one complete KV v2 path whose data document contains only the fixed `value` field:
+The module path is `goforj.dev/secret/driver/vaultsecret`. Each logical secret owns one complete KV v2 path whose data document contains only the fixed `value` field:
 
 ```go
 type Client interface {
@@ -469,7 +469,7 @@ Size-limit tests distinguish a value over MaxValueBytes, which returns ErrInvali
 
 ### Mounted Files
 
-The module path is `github.com/goforj/secret/driver/filesecret`. Its constructor borrows an already opened root:
+The module path is `goforj.dev/secret/driver/filesecret`. Its constructor borrows an already opened root:
 
 ```go
 const MaxFileBytes = 1 << 20
@@ -569,15 +569,15 @@ The repository contains these independently testable Go modules and tag prefixes
 
 | Module | Release tag |
 | --- | --- |
-| `github.com/goforj/secret` | `vX.Y.Z` |
-| `github.com/goforj/secret/secrettest` | `secrettest/vX.Y.Z` |
-| `github.com/goforj/secret/driver/awssecret` | `driver/awssecret/vX.Y.Z` |
-| `github.com/goforj/secret/driver/gcpsecret` | `driver/gcpsecret/vX.Y.Z` |
-| `github.com/goforj/secret/driver/azuresecret` | `driver/azuresecret/vX.Y.Z` |
-| `github.com/goforj/secret/driver/vaultsecret` | `driver/vaultsecret/vX.Y.Z` |
-| `github.com/goforj/secret/driver/filesecret` | `driver/filesecret/vX.Y.Z` |
+| `goforj.dev/secret` | `vX.Y.Z` |
+| `goforj.dev/secret/secrettest` | `secrettest/vX.Y.Z` |
+| `goforj.dev/secret/driver/awssecret` | `driver/awssecret/vX.Y.Z` |
+| `goforj.dev/secret/driver/gcpsecret` | `driver/gcpsecret/vX.Y.Z` |
+| `goforj.dev/secret/driver/azuresecret` | `driver/azuresecret/vX.Y.Z` |
+| `goforj.dev/secret/driver/vaultsecret` | `driver/vaultsecret/vX.Y.Z` |
+| `goforj.dev/secret/driver/filesecret` | `driver/filesecret/vX.Y.Z` |
 
-An untagged `github.com/goforj/secret/integration` module orchestrates repository-wide tests but is not an application dependency. During repository development, sibling modules retain relative replace directives so unpublished changes are tested together. `GOWORK=off` disables workspace mode but does not disable those go.mod replacements; running tests inside a driver directory is therefore not proof that its published dependencies work.
+An untagged `goforj.dev/secret/integration` module orchestrates repository-wide tests but is not an application dependency. During repository development, sibling modules retain relative replace directives so unpublished changes are tested together. `GOWORK=off` disables workspace mode but does not disable those go.mod replacements; running tests inside a driver directory is therefore not proof that its published dependencies work.
 
 Before publishing each module tag, release automation packages the exact candidate commit using Go module archive rules and tests it from a separate temporary consumer with no replace directives and GOWORK disabled. The consumer downloads the candidate at its intended version from a private preview proxy; a separate preview cache prevents that unpublished artifact from satisfying later published-module checks. The root is validated and published first. Secretstest and driver candidates must then resolve their required root version from the published release, not the repository checkout. Archive consumers compile the exported API and run relevant consumer contract tests on the module's minimum Go version and the current supported Go release.
 

@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 )
 
 // TestPreviousKeys verifies ordered fallback, primary-only writes, copied keys, and read-only Get.

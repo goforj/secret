@@ -1,7 +1,7 @@
-module github.com/goforj/secret/driver/filesecret
+module goforj.dev/secret/driver/filesecret
 
 go 1.25.12
 
-require github.com/goforj/secret v0.1.0
+require goforj.dev/secret v0.2.0
 
-replace github.com/goforj/secret => ../..
+replace goforj.dev/secret => ../..

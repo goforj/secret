@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/goforj/secret/driver/filesecret"
+	"goforj.dev/secret/driver/filesecret"
 )
 
 // TestPersistentKeyProgram executes the real configured program across key loss and recovery.

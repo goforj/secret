@@ -5,7 +5,7 @@ import (
 	"errors"
 	"github.com/aws/aws-sdk-go-v2/service/secretsmanager"
 	"github.com/aws/smithy-go"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 	"strings"
 	"sync"
 	"testing"

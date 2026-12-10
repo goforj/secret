@@ -33,7 +33,7 @@ The caller configures SDK retries. The Google driver disables automatic retries 
 
 ## AWS Secrets Manager
 
-Import `github.com/goforj/secret/driver/awssecret` and inject a standard `*secretsmanager.Client`:
+Import `goforj.dev/secret/driver/awssecret` and inject a standard `*secretsmanager.Client`:
 
 ```go
 store, err := awssecret.New(client, map[string]awssecret.Binding{
@@ -52,7 +52,7 @@ Delete describes the secret, accepts absence or scheduled deletion, and otherwis
 
 ## Google Secret Manager
 
-Import `github.com/goforj/secret/driver/gcpsecret` and inject a standard gRPC or REST Secret Manager client:
+Import `goforj.dev/secret/driver/gcpsecret` and inject a standard gRPC or REST Secret Manager client:
 
 ```go
 store, err := gcpsecret.New(client, "projects/my-project", map[string]string{
@@ -68,7 +68,7 @@ Delete first obtains the secret's ETag, then deletes the whole resource with tha
 
 ## Azure Key Vault
 
-Import `github.com/goforj/secret/driver/azuresecret` and inject an `*azsecrets.Client` configured for one vault:
+Import `goforj.dev/secret/driver/azuresecret` and inject an `*azsecrets.Client` configured for one vault:
 
 ```go
 store, err := azuresecret.New(client, map[string]azuresecret.Binding{
@@ -88,7 +88,7 @@ Lowkey Vault 7.4.0 rejects empty writes. Integration tests verify the resulting 
 
 ## Vault KV v2
 
-Import `github.com/goforj/secret/driver/vaultsecret` and inject a configured `client.KVv2("secret")`:
+Import `goforj.dev/secret/driver/vaultsecret` and inject a configured `client.KVv2("secret")`:
 
 ```go
 store, err := vaultsecret.New(client.KVv2("secret"), map[string]string{
@@ -106,7 +106,7 @@ The caller owns Vault authentication and token renewal. The driver never logs in
 
 ## Encrypted local files
 
-Import `github.com/goforj/secret/driver/filesecret` and call `filesecret.NewStore(root, key, bindings)`. The root is a caller-owned `*os.Root`, the key is exactly 32 random bytes, and bindings map application names to relative file paths. Identical paths are rejected. The store implements `secret.Store`; `Set` can create an absent bound file, but never creates parent directories. See the [runnable example](../examples/encrypted/main.go).
+Import `goforj.dev/secret/driver/filesecret` and call `filesecret.NewStore(root, key, bindings)`. The root is a caller-owned `*os.Root`, the key is exactly 32 random bytes, and bindings map application names to relative file paths. Identical paths are rejected. The store implements `secret.Store`; `Set` can create an absent bound file, but never creates parent directories. See the [runnable example](../examples/encrypted/main.go).
 
 **Encryption.** Every value is encrypted with standard-library AES-256-GCM and a fresh random 96-bit nonce. The application name and relative path are authenticated as associated data. Wrong keys, modified ciphertext, swapped bindings, unsupported versions, and plaintext files return `ErrUnavailable` without a value. Existing files must authenticate before replacement or deletion; there is no plaintext fallback or automatic migration. Stored data contains the version header, nonce, ciphertext, and authentication tag, with no plaintext values or key material.
 

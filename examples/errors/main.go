@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 )
 
 // uncertainWriter simulates a lost acknowledgement without contacting a provider.

@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/goforj/secret/driver/vaultsecret"
 	"github.com/hashicorp/vault/api"
+	"goforj.dev/secret/driver/vaultsecret"
 )
 
 // main leaves server configuration and token authentication in the environment.

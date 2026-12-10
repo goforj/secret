@@ -5,8 +5,8 @@ package vaultsecret
 import (
 	"context"
 	"errors"
-	"github.com/goforj/secret"
 	"github.com/hashicorp/vault/api"
+	"goforj.dev/secret"
 	"strings"
 	"unicode/utf8"
 )

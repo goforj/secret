@@ -3,7 +3,7 @@ package awssecret
 import (
 	"context"
 	"errors"
-	"github.com/goforj/secret"
+	"goforj.dev/secret"
 	"reflect"
 )
 

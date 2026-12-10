@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/goforj/secret/driver/filesecret"
+	"goforj.dev/secret/driver/filesecret"
 )
 
 // main uses disposable keys and prepares an old-key fixture before demonstrating rotation.
