@@ -5,7 +5,6 @@ import (
 	"context"
 	"crypto/rand"
 	"fmt"
-	"log"
 	"os"
 
 	"goforj.dev/secret/driver/filesecret"
@@ -14,7 +13,8 @@ import (
 // main reports failures after the example has released its resources.
 func main() {
 	if err := run(); err != nil {
-		log.Fatal(err)
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
 }
 
