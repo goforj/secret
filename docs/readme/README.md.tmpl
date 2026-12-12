@@ -96,16 +96,13 @@ See the [provider contracts](docs/drivers.md) for limits, deletion policies, and
 
 ## Runnable Examples
 
-Run from the repository root. No credentials required:
+Run the [encrypted file example](examples/encrypted/main.go) from the repository root. It creates a temporary key and needs no credentials.
 
 ```sh
-go -C examples run ./encrypted         # Encrypted files
-go -C examples run ./rotation          # Encryption key rotation
-go -C examples run ./files             # Plaintext mounted files
-go -C examples run ./reader            # Reader adapter
-go -C examples run ./errors            # Uncertain writes
-go -C examples test -run TestStore -v   # Application tests
+go -C examples/encrypted run .
 ```
+
+Replace `encrypted` with [rotation](examples/rotation/main.go), [files](examples/files/main.go), [reader](examples/reader/main.go), or [errors](examples/errors/main.go). To run the [application test](examples/testing_test.go), use `go -C examples test -run TestStore -v`.
 
 Configured examples: [persistent keys](docs/drivers.md#persistent-keys-and-recovery) · [managed providers](docs/drivers.md#running-provider-examples).
 

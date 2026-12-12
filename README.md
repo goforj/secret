@@ -124,16 +124,13 @@ See the [provider contracts](docs/drivers.md) for limits, deletion policies, and
 
 ## Runnable Examples
 
-Run from the repository root. No credentials required:
+Run the [encrypted file example](examples/encrypted/main.go) from the repository root. It creates a temporary key and needs no credentials.
 
 ```sh
-go -C examples run ./encrypted         # Encrypted files
-go -C examples run ./rotation          # Encryption key rotation
-go -C examples run ./files             # Plaintext mounted files
-go -C examples run ./reader            # Reader adapter
-go -C examples run ./errors            # Uncertain writes
-go -C examples test -run TestStore -v   # Application tests
+go -C examples/encrypted run .
 ```
+
+Replace `encrypted` with [rotation](examples/rotation/main.go), [files](examples/files/main.go), [reader](examples/reader/main.go), or [errors](examples/errors/main.go). To run the [application test](examples/testing_test.go), use `go -C examples test -run TestStore -v`.
 
 Configured examples: [persistent keys](docs/drivers.md#persistent-keys-and-recovery) · [managed providers](docs/drivers.md#running-provider-examples).
 
@@ -236,32 +233,33 @@ fmt.Println("credential loaded from persistent key")
 [Complete source](examples/rotation/main.go)
 
 ```go
+ctx := context.Background()
 store, err := filesecret.NewStoreWithKeys(root, currentKey, bindings, previousKey)
 if err != nil {
-	panic(err)
+	return err
 }
-ctx := context.Background()
 if _, err := store.Get(ctx, "DATABASE_PASSWORD"); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("old-key credential readable")
 // old-key credential readable
 
 if err := store.Rotate(ctx); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("files rotated")
 // files rotated
 
 currentOnly, err := filesecret.NewStore(root, currentKey, bindings)
 if err != nil {
-	panic(err)
+	return err
 }
 if _, err := currentOnly.Get(ctx, "DATABASE_PASSWORD"); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("credential readable without previous key")
 // credential readable without previous key
+return nil
 ```
 
 <a id="mounted-files"></a>
@@ -273,7 +271,7 @@ fmt.Println("credential readable without previous key")
 ```go
 root, err := os.OpenRoot(directory)
 if err != nil {
-	panic(err)
+	return err
 }
 defer root.Close()
 
@@ -282,22 +280,23 @@ reader, err := filesecret.New(root, map[string]string{
 	"DATABASE_PASSWORD": "database-password",
 })
 if err != nil {
-	panic(err)
+	return err
 }
 
 ctx := context.Background()
 username, err := reader.Get(ctx, "DATABASE_USERNAME")
 if err != nil {
-	panic(err)
+	return err
 }
 password, err := reader.Get(ctx, "DATABASE_PASSWORD")
 if err != nil {
-	panic(err)
+	return err
 }
 // Pass both values directly to your database client. Keep them out of logs.
 _, _ = username, password
 fmt.Println("database credentials loaded")
 // database credentials loaded
+return nil
 ```
 
 <a id="aws-secrets"></a>
@@ -438,16 +437,17 @@ reader := secret.Func(func(ctx context.Context, name string) (string, error) {
 
 ctx := context.Background()
 if _, err := reader.Get(ctx, "DATABASE_PASSWORD"); err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("credential loaded")
 // credential loaded
 
 if _, err := reader.Get(ctx, "UNKNOWN"); !errors.Is(err, secret.ErrNotFound) {
-	panic("expected an unknown name to return ErrNotFound")
+	return errors.New("expected ErrNotFound for an unknown name")
 }
 fmt.Println("unknown name rejected")
 // unknown name rejected
+return nil
 ```
 
 <a id="mutation-errors"></a>
@@ -463,10 +463,11 @@ if errors.Is(err, secret.ErrIndeterminate) {
 	fmt.Println("check provider state before retrying")
 	// check provider state before retrying
 } else if err != nil {
-	panic(err)
+	return err
 }
 fmt.Println("deadline still detectable:", errors.Is(err, context.DeadlineExceeded))
 // deadline still detectable: true
+return nil
 ```
 
 <a id="application-testing"></a>

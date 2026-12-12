@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 
 	"goforj.dev/secret"
 )
@@ -17,8 +18,16 @@ func (uncertainWriter) Set(context.Context, string, string) error {
 	return errors.Join(secret.ErrIndeterminate, context.DeadlineExceeded)
 }
 
-// main checks uncertainty first because caller cancellation cannot prove a write did not commit.
+// main reports any unexpected result from the example.
 func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+// run checks uncertainty first because caller cancellation cannot prove a write did not commit.
+func run() error {
 	var writer secret.Writer = uncertainWriter{}
 	// snippet:start
 	err := writer.Set(context.Background(), "DATABASE_PASSWORD", "public-replacement")
@@ -27,9 +36,10 @@ func main() {
 		fmt.Println("check provider state before retrying")
 		// Output: check provider state before retrying
 	} else if err != nil {
-		panic(err)
+		return err
 	}
 	fmt.Println("deadline still detectable:", errors.Is(err, context.DeadlineExceeded))
 	// Output: deadline still detectable: true
+	return nil
 	// snippet:end
 }
